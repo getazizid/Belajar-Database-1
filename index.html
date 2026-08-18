@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BelajarDatabase Informatika SMA 1 Batu</title>
+    <title>Belajar Database Informatika SMA 1 Batu</title>
     
     <!-- Memuat Tailwind CSS untuk styling -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -167,18 +167,31 @@
         <aside id="main-sidebar" class="w-64 bg-white border-r border-slate-200 flex-col z-10 hidden flex-shrink-0">
             <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
                 <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                    <i class="fas fa-sitemap"></i> Struktur Database
+                    <i class="fas fa-database"></i> Database Aktif
                 </h2>
-                <button onclick="refreshTableList()" class="text-slate-400 hover:text-brand-600 transition-colors" title="Muat ulang daftar tabel">
+                <button onclick="refreshSidebar()" class="text-slate-400 hover:text-brand-600 transition-colors" title="Muat ulang">
                     <i class="fas fa-sync-alt text-sm"></i>
                 </button>
             </div>
+            
+            <!-- Selector Database -->
+            <div class="px-4 py-3 border-b border-slate-100 bg-white">
+                <select id="db-selector" onchange="handleDbSelectChange(this.value)" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-slate-700 font-medium">
+                    <option value="">-- Pilih Database --</option>
+                    <!-- Opsi database dirender di sini -->
+                </select>
+                <div class="text-[10px] text-slate-400 mt-2 font-mono flex gap-1 items-center">
+                    <i class="fas fa-terminal"></i> <span>Gunakan <strong>USE db_name;</strong></span>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 border-b border-slate-100 bg-slate-50/50 mt-2">
+                <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                    <i class="fas fa-sitemap"></i> Daftar Tabel
+                </h2>
+            </div>
             <div class="flex-1 overflow-y-auto p-3" id="sidebar-tables">
                 <!-- Daftar tabel dirender di sini -->
-                <div class="space-y-3 mt-2">
-                    <div class="h-8 bg-slate-100 rounded pulse-bg w-full"></div>
-                    <div class="h-8 bg-slate-100 rounded pulse-bg w-3/4"></div>
-                </div>
             </div>
         </aside>
 
@@ -351,52 +364,52 @@
                         <!-- Chapter 4 -->
                         <div id="content-ch4" class="hidden animate-fade-in">
                             <div class="inline-block px-3 py-1 bg-brand-50 text-brand-600 rounded-full text-xs font-bold mb-4 border border-brand-100">BAB 4</div>
-                            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6 tracking-tight">Bahasa SQL (DDL & DML)</h1>
-                            <p><strong>SQL (Structured Query Language)</strong> adalah bahasa universal untuk berinteraksi dengan Relational Database. SQL dibagi menjadi dua kelompok besar perintah:</p>
+                            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6 tracking-tight">Bahasa SQL (Database & Tabel)</h1>
+                            <p><strong>SQL (Structured Query Language)</strong> adalah bahasa universal untuk berinteraksi dengan Database. Mari kita mulai dengan hal paling dasar: Membuat Database dan Tabel.</p>
                             
-                            <h2>1. DDL (Data Definition Language)</h2>
-                            <p>Perintah DDL digunakan untuk membangun "rumah"-nya (Tabel & Database). Anda tidak berurusan dengan data di dalamnya, melainkan kerangkanya.</p>
-                            <ul>
-                                <li><code>CREATE TABLE</code> : Membuat tabel baru.</li>
-                                <li><code>DROP TABLE</code> : Menghancurkan tabel secara permanen.</li>
-                                <li><code>ALTER TABLE</code> : Menambah/mengubah kolom di tabel yang sudah jadi.</li>
-                            </ul>
+                            <h2>1. Membuat & Memilih Database</h2>
+                            <p>Sebelum bisa membuat tabel dan memasukkan data, Anda wajib membangun "Gudangnya" terlebih dahulu (Database), dan masuk ke dalam gudang tersebut.</p>
+                            <div class="bg-slate-800 text-slate-50 p-4 rounded-xl text-sm font-mono overflow-x-auto shadow-inner mb-2">
+<span class="text-slate-400">-- 1. Buat database baru bernama 'sekolah'</span>
+<span class="text-pink-400">CREATE DATABASE</span> <span class="text-blue-300">sekolah</span>;
+
+<span class="text-slate-400">-- 2. Wajib: Pilih database tersebut untuk digunakan</span>
+<span class="text-pink-400">USE</span> <span class="text-blue-300">sekolah</span>;
+                            </div>
+                            <p class="text-sm text-slate-500 mb-6"><i class="fas fa-info-circle text-brand-500"></i> Tips: Anda juga bisa melihat daftar database yang ada dengan perintah <code>SHOW DATABASES;</code></p>
+
+                            <h2>2. Membuat Tabel (CREATE TABLE)</h2>
+                            <p>Setelah berada di dalam database, saatnya membangun tabel (kerangka data).</p>
                             <div class="bg-slate-800 text-slate-50 p-4 rounded-xl text-sm font-mono overflow-x-auto shadow-inner mb-6">
-<span class="text-pink-400">CREATE TABLE</span> <span class="text-blue-300">karyawan</span> (
+<span class="text-pink-400">CREATE TABLE</span> <span class="text-blue-300">siswa</span> (
     <span class="text-green-300">id</span> <span class="text-orange-300">INTEGER PRIMARY KEY AUTOINCREMENT</span>,
     <span class="text-green-300">nama</span> <span class="text-orange-300">TEXT</span>,
-    <span class="text-green-300">gaji</span> <span class="text-orange-300">REAL</span>
+    <span class="text-green-300">kelas</span> <span class="text-orange-300">TEXT</span>
 );
                             </div>
 
-                            <h2>2. DML (Data Manipulation Language) / CRUD</h2>
-                            <p>Setelah tabel tercipta, saatnya kita memasukkan isi rumahnya. Inilah yang paling sering dilakukan programmer sehari-hari, dikenal dengan istilah <strong>CRUD</strong>.</p>
+                            <h2>3. Mengelola Data (CRUD)</h2>
+                            <p>Inilah yang paling sering dilakukan programmer sehari-hari, dikenal dengan istilah <strong>CRUD</strong>.</p>
                             
                             <div class="space-y-4 my-6">
                                 <div class="p-4 border border-slate-200 rounded-xl bg-white shadow-sm">
                                     <h3 class="mt-0 text-emerald-600 flex items-center gap-2"><i class="fas fa-plus-circle"></i> CREATE (Menambah Data) - INSERT</h3>
-                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">INSERT INTO karyawan (nama, gaji) VALUES ('Budi', 5000000);</pre>
-                                    <p class="text-xs text-slate-500 mt-2">Catatan: Kolom teks/string wajib diapit tanda kutip satu <code>' '</code>. Angka tidak perlu.</p>
+                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">INSERT INTO siswa (nama, kelas) VALUES ('Budi', '10 IPA 1');</pre>
                                 </div>
                                 <div class="p-4 border border-slate-200 rounded-xl bg-white shadow-sm">
                                     <h3 class="mt-0 text-brand-600 flex items-center gap-2"><i class="fas fa-search"></i> READ (Membaca Data) - SELECT</h3>
-                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">SELECT * FROM karyawan;</pre>
-                                    <p class="text-xs text-slate-500 mt-2">Tanda Bintang <code>*</code> artinya "Tampilkan semua kolom".</p>
+                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">SELECT * FROM siswa;</pre>
                                 </div>
                                 <div class="p-4 border border-slate-200 rounded-xl bg-white shadow-sm">
                                     <h3 class="mt-0 text-amber-500 flex items-center gap-2"><i class="fas fa-edit"></i> UPDATE (Mengubah Data) - UPDATE</h3>
-                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">UPDATE karyawan SET gaji = 6000000 WHERE id = 1;</pre>
+                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">UPDATE siswa SET kelas = '11 IPA 1' WHERE id = 1;</pre>
                                 </div>
                                 <div class="p-4 border border-slate-200 rounded-xl bg-white shadow-sm">
                                     <h3 class="mt-0 text-red-500 flex items-center gap-2"><i class="fas fa-trash"></i> DELETE (Menghapus Data) - DELETE</h3>
-                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">DELETE FROM karyawan WHERE id = 1;</pre>
+                                    <pre class="bg-slate-50 text-slate-800 border border-slate-200 p-3 rounded-lg text-sm font-mono mt-2 overflow-x-auto">DELETE FROM siswa WHERE id = 1;</pre>
                                 </div>
                             </div>
 
-                            <div class="highlight-box border-red-200 bg-red-50">
-                                <p class="mb-0 text-red-800"><strong><i class="fas fa-skull-crossbones mr-2"></i>PERINGATAN BAHAYA:</strong><br>Jangan pernah menjalankan perintah <code>UPDATE</code> atau <code>DELETE</code> tanpa klausa <code>WHERE</code>! Jika Anda mengetik <code>DELETE FROM karyawan;</code> tanpa WHERE, MAKA SELURUH KARYAWAN DI PERUSAHAAN AKAN TERHAPUS DATANYA!</p>
-                            </div>
-                            
                             <div class="mt-10 flex justify-between">
                                 <button onclick="changeLMSChapter('ch3')" class="px-5 py-3 bg-white text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50 font-medium flex items-center gap-2">
                                     <i class="fas fa-arrow-left"></i> Sebelumnya
@@ -489,7 +502,7 @@
                             </button>
                         </div>
                         <div class="text-[11px] text-slate-400 max-w-sm text-right leading-tight hidden sm:block">
-                            Engine SQLite aktif. Gunakan sintaks standar. <br>Misal: <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-500 border border-slate-200">SELECT name FROM sqlite_master</code>
+                            Simulator MySQL aktif. Mendukung: <br><code class="bg-slate-100 px-1 py-0.5 rounded text-slate-500 border border-slate-200">CREATE DATABASE</code>, <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-500 border border-slate-200">USE db;</code>, dan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-500 border border-slate-200">SHOW DATABASES</code>
                         </div>
                     </div>
                 </div>
@@ -521,9 +534,9 @@
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
                         <div>
                             <h2 class="text-2xl font-bold text-slate-800 tracking-tight">Manajemen Visual</h2>
-                            <p class="text-sm text-slate-500 mt-1">Kelola tabel dan data Anda tanpa mengetik kode SQL.</p>
+                            <p class="text-sm text-slate-500 mt-1">Kelola tabel dan data dari <span id="ui-active-db-label" class="font-bold text-brand-600">Database</span> Anda tanpa mengetik SQL.</p>
                         </div>
-                        <button onclick="showCreateModal()" class="btn-transition px-5 py-2.5 bg-brand-600 text-white rounded-lg shadow-md shadow-brand-500/30 hover:bg-brand-700 font-medium flex items-center gap-2">
+                        <button id="btn-ui-create-table" onclick="showCreateModal()" class="btn-transition px-5 py-2.5 bg-brand-600 text-white rounded-lg shadow-md shadow-brand-500/30 hover:bg-brand-700 font-medium flex items-center gap-2">
                             <i class="fas fa-plus"></i> Buat Tabel Baru
                         </button>
                     </div>
@@ -655,88 +668,101 @@
     <div id="toast-container"></div>
 
     <script>
-        // Variabel global
-        let db = null;
+        // Variabel global Multi-Database
+        let SQL = null;
+        let db = null; // Instance DB aktif saat ini
+        let databases = []; // Array nama-nama database
+        let activeDbName = null;
         let currentTab = 'lms';
         let currentViewTableUI = null;
 
-        // Inisialisasi sql.js saat pertama dimuat
+        // Inisialisasi Sistem Database
         async function initDB() {
             try {
-                const SQL = await initSqlJs({
+                SQL = await initSqlJs({
                     locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${file}`
                 });
                 
-                const savedDb = localStorage.getItem('simple_sql_db_v2'); // Ganti key biar fresh untuk versi baru
-                if (savedDb) {
+                // Load daftar database yang pernah dibuat siswa
+                const savedDbList = localStorage.getItem('simple_sql_db_list');
+                if (savedDbList) {
                     try {
-                        const binaryArray = new Uint8Array(savedDb.split(',').map(Number));
-                        db = new SQL.Database(binaryArray);
-                        showToast("Database lokal berhasil dimuat.", "success");
-                    } catch (e) {
-                        console.error("Gagal memuat DB tersimpan:", e);
-                        db = new SQL.Database();
-                        setupInitialData();
-                    }
-                } else {
-                    db = new SQL.Database();
-                    setupInitialData();
+                        databases = JSON.parse(savedDbList);
+                    } catch(e) { databases = []; }
                 }
 
-                refreshTableList();
-                switchTab('lms'); // Pastikan tab materi dan sidebar diatur otomatis dengan benar saat dimuat
-                if(currentTab === 'ui') renderUITables();
+                // Jika ada DB yang tersimpan dan sebelumnya aktif, load (atau biarkan null memaksa user USE db)
+                const lastActive = localStorage.getItem('simple_sql_last_active');
+                if (lastActive && databases.includes(lastActive)) {
+                    loadDatabase(lastActive);
+                } else {
+                    activeDbName = null;
+                    db = null;
+                }
+
+                refreshSidebar();
+                switchTab('lms'); 
             } catch (err) {
                 console.error(err);
-                showToast("Gagal memuat sistem database: " + err.message, "error");
+                showToast("Gagal memuat engine SQL: " + err.message, "error");
             }
         }
 
-        // Setup data awal dummy agar terlihat bagus
-        function setupInitialData() {
-            const initialSQL = `
-                CREATE TABLE pengguna (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    nama TEXT NOT NULL,
-                    email TEXT UNIQUE,
-                    role TEXT,
-                    bergabung_pada TEXT
-                );
-                INSERT INTO pengguna (nama, email, role, bergabung_pada) VALUES 
-                ('Budi Santoso', 'budi@example.com', 'Admin', '2023-10-15'),
-                ('Ani Wijaya', 'ani@example.com', 'User', '2023-10-18'),
-                ('Joko Anwar', 'joko@example.com', 'User', '2023-11-02');
-
-                CREATE TABLE produk (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    kode_produk TEXT NOT NULL,
-                    nama_produk TEXT NOT NULL,
-                    harga REAL,
-                    stok INTEGER
-                );
-                INSERT INTO produk (kode_produk, nama_produk, harga, stok) VALUES 
-                ('PRD-001', 'Laptop Asus ROG', 15500000, 12),
-                ('PRD-002', 'Mouse Logitech Master 3', 1450000, 45),
-                ('PRD-003', 'Keyboard Keychron K2', 1250000, 20);
-            `;
-            try {
-                db.run(initialSQL);
-                saveDatabase();
-            } catch(e) {
-                console.error("Error setup awal:", e);
-            }
+        // --- SISTEM MULTI DATABASE SIMULATOR ---
+        function saveDatabaseList() {
+            localStorage.setItem('simple_sql_db_list', JSON.stringify(databases));
         }
 
-        function saveDatabase() {
-            if (!db) return;
+        function saveCurrentDatabase() {
+            if (!db || !activeDbName) return;
             const data = db.export();
-            localStorage.setItem('simple_sql_db_v2', data.toString());
+            localStorage.setItem('sql_db_data_' + activeDbName, data.toString());
+            localStorage.setItem('simple_sql_last_active', activeDbName);
+        }
+
+        function loadDatabase(dbName) {
+            const savedData = localStorage.getItem('sql_db_data_' + dbName);
+            if (savedData) {
+                try {
+                    const binaryArray = new Uint8Array(savedData.split(',').map(Number));
+                    db = new SQL.Database(binaryArray);
+                    activeDbName = dbName;
+                    localStorage.setItem('simple_sql_last_active', activeDbName);
+                } catch(e) {
+                    console.error(e);
+                    throw new Error("Gagal memuat database yang tersimpan.");
+                }
+            } else {
+                // Buat baru jika belum ada datanya tapi ada di list
+                db = new SQL.Database();
+                activeDbName = dbName;
+                saveCurrentDatabase();
+            }
+            refreshSidebar();
+            if(currentTab === 'ui') renderUITables();
         }
 
         function resetDatabase() {
-            if(confirm("Perhatian: Ini akan menghapus semua tabel dan data Anda, mengembalikannya ke kondisi awal pabrik. Lanjutkan?")) {
-                localStorage.removeItem('simple_sql_db_v2');
+            if(confirm("Perhatian: Ini akan MENGHAPUS SEMUA DATABASE yang telah Anda buat beserta seluruh datanya. Yakin ingin mereset total?")) {
+                databases.forEach(d => localStorage.removeItem('sql_db_data_' + d));
+                localStorage.removeItem('simple_sql_db_list');
+                localStorage.removeItem('simple_sql_last_active');
                 location.reload();
+            }
+        }
+
+        function handleDbSelectChange(val) {
+            if (val) {
+                try {
+                    loadDatabase(val);
+                    showToast(`Terkoneksi ke database '${val}'`, 'info');
+                } catch(e) { showToast(e.message, 'error'); }
+            } else {
+                activeDbName = null;
+                db = null;
+                localStorage.removeItem('simple_sql_last_active');
+                refreshSidebar();
+                if(currentTab === 'ui') renderUITables();
             }
         }
 
@@ -766,15 +792,15 @@
                 tab.classList.add('z-0', 'opacity-0', 'pointer-events-none');
             });
             
-            // Atur Sidebar Database Structure (Sembunyikan saat di LMS)
+            // Atur Sidebar Database Structure
             if(tabName === 'lms') {
                 mainSidebar.style.display = 'none';
             } else {
                 mainSidebar.style.display = ''; 
                 mainSidebar.className = "w-64 bg-white border-r border-slate-200 flex-col z-10 hidden md:flex flex-shrink-0";
+                refreshSidebar();
             }
             
-            // Set active class
             if(tabName === 'lms') {
                 btnLms.className = activeClass;
                 tabLms.classList.remove('z-0', 'opacity-0', 'pointer-events-none');
@@ -793,10 +819,7 @@
 
         // --- STREAMING_CHUNK:Logika LMS Navigasi Bab... ---
         function changeLMSChapter(chapterId) {
-            // Daftar semua chapter yang ada (1 sampai 5)
             const allChapters = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
-            
-            // Reset Sidebar Buttons
             allChapters.forEach(id => {
                 const btn = document.getElementById(`btn-${id}`);
                 const circle = btn.querySelector('span');
@@ -806,27 +829,22 @@
                 
                 document.getElementById(`content-${id}`).classList.add('hidden');
                 document.getElementById(`content-${id}`).classList.remove('block', 'animate-fade-in');
-                // trigger reflow untuk animasi ulang
                 void document.getElementById(`content-${id}`).offsetWidth;
             });
 
-            // Set Active Button
             const activeBtn = document.getElementById(`btn-${chapterId}`);
             const activeCircle = activeBtn.querySelector('span');
             
             activeBtn.className = "lms-menu-active text-left px-5 py-3 text-sm transition-colors flex items-center gap-3";
             activeCircle.className = "w-6 h-6 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold shrink-0";
 
-            // Show Content
             const content = document.getElementById(`content-${chapterId}`);
             content.classList.remove('hidden');
             content.classList.add('block', 'animate-fade-in');
-            
-            // Scroll to top of the content container
             content.parentElement.parentElement.scrollTop = 0;
         }
 
-        // --- STREAMING_CHUNK:Logika Eksekusi Query di Editor SQL... ---
+        // --- STREAMING_CHUNK:Logika Eksekusi Query di Editor SQL (PARSER MULTI-DB)... ---
         document.getElementById('sql-editor').addEventListener('keydown', function(e) {
             if (e.key === 'F5' || (e.ctrlKey && e.key === 'Enter')) {
                 e.preventDefault();
@@ -849,7 +867,7 @@
         }
 
         function executeSQL() {
-            if (!db) { showToast("Sistem database sedang disiapkan, tunggu sebentar.", "error"); return; }
+            if (!SQL) { showToast("Sistem sedang disiapkan.", "error"); return; }
 
             const sqlStr = document.getElementById('sql-editor').value.trim();
             if (!sqlStr) { showToast("Query SQL masih kosong.", "info"); return; }
@@ -860,124 +878,222 @@
             resultContainer.innerHTML = '<div class="absolute inset-0 flex items-center justify-center text-slate-500"><i class="fas fa-circle-notch fa-spin text-2xl text-brand-500 mr-3"></i> Memproses...</div>';
             timeLabel.classList.add('hidden');
 
-            const startTime = performance.now();
+            setTimeout(() => {
+                const startTime = performance.now();
+                let outputLog = [];
 
-            try {
-                const results = db.exec(sqlStr);
-                const endTime = performance.now();
-                const timeTaken = (endTime - startTime).toFixed(1);
-                
-                timeLabel.innerHTML = `<i class="fas fa-clock mr-1"></i> ${timeTaken}ms`;
-                timeLabel.className = 'text-xs px-2.5 py-1 rounded-md font-medium bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center';
+                try {
+                    // Cerdas memecah query berdasarkan titik koma (mengabaikan titik koma di dalam string)
+                    let queries = [];
+                    let currentQuery = '';
+                    let inString = false;
+                    for (let i = 0; i < sqlStr.length; i++) {
+                        const char = sqlStr[i];
+                        if (char === "'" || char === '"') inString = !inString;
+                        if (char === ';' && !inString) {
+                            queries.push(currentQuery.trim());
+                            currentQuery = '';
+                        } else {
+                            currentQuery += char;
+                        }
+                    }
+                    if (currentQuery.trim()) queries.push(currentQuery.trim());
 
-                if (results.length === 0) {
+                    // Evaluasi setiap statement satu per satu
+                    for (let q of queries) {
+                        if (q.length === 0) continue;
+
+                        // Simulator Perintah MySQL Khusus
+                        const createDbMatch = q.match(/^CREATE\s+DATABASE\s+([a-zA-Z0-9_]+)$/i);
+                        const dropDbMatch = q.match(/^DROP\s+DATABASE\s+([a-zA-Z0-9_]+)$/i);
+                        const useDbMatch = q.match(/^USE\s+([a-zA-Z0-9_]+)$/i);
+                        const showDbsMatch = q.match(/^SHOW\s+DATABASES$/i);
+
+                        if (createDbMatch) {
+                            const dbName = createDbMatch[1];
+                            if (databases.includes(dbName)) throw new Error(`Database '${dbName}' sudah ada.`);
+                            databases.push(dbName);
+                            // Simpan database kosong
+                            const newDb = new SQL.Database();
+                            localStorage.setItem('sql_db_data_' + dbName, newDb.export().toString());
+                            saveDatabaseList();
+                            outputLog.push({ type: 'msg', status: 'success', text: `Query OK, 1 baris terpengaruh. Database '${dbName}' berhasil dibuat.` });
+                            refreshSidebar();
+                        }
+                        else if (dropDbMatch) {
+                            const dbName = dropDbMatch[1];
+                            if (!databases.includes(dbName)) throw new Error(`Database '${dbName}' tidak ditemukan.`);
+                            databases = databases.filter(d => d !== dbName);
+                            localStorage.removeItem('sql_db_data_' + dbName);
+                            if (activeDbName === dbName) {
+                                activeDbName = null; db = null;
+                                localStorage.removeItem('simple_sql_last_active');
+                            }
+                            saveDatabaseList();
+                            outputLog.push({ type: 'msg', status: 'success', text: `Query OK. Database '${dbName}' berhasil dihapus.` });
+                            refreshSidebar();
+                            if(currentTab === 'ui') renderUITables();
+                        }
+                        else if (useDbMatch) {
+                            const dbName = useDbMatch[1];
+                            if (!databases.includes(dbName)) throw new Error(`Unknown database '${dbName}'. Buat database terlebih dahulu dengan CREATE DATABASE.`);
+                            loadDatabase(dbName);
+                            outputLog.push({ type: 'msg', status: 'success', text: `Database diubah. Sekarang menggunakan '${dbName}'.` });
+                        }
+                        else if (showDbsMatch) {
+                            if (databases.length === 0) {
+                                outputLog.push({ type: 'msg', status: 'info', text: `Empty set (0 sec). Belum ada database yang dibuat.` });
+                            } else {
+                                outputLog.push({
+                                    type: 'table',
+                                    columns: ['Database'],
+                                    values: databases.map(d => [d])
+                                });
+                            }
+                        }
+                        else {
+                            // Eksekusi Standar (Tabel/Data) - Harus ada DB aktif
+                            if (!db || !activeDbName) {
+                                throw new Error("Tidak ada database yang dipilih. Ketik perintah: USE nama_database; terlebih dahulu.");
+                            }
+                            const res = db.exec(q);
+                            if (res.length > 0) {
+                                res.forEach(r => outputLog.push({ type: 'table', columns: r.columns, values: r.values }));
+                            } else {
+                                outputLog.push({ type: 'msg', status: 'success', text: `Query OK, berhasil dieksekusi.` });
+                            }
+                            saveCurrentDatabase();
+                        }
+                    }
+
+                    // Selesai mengeksekusi semua
+                    const endTime = performance.now();
+                    const timeTaken = (endTime - startTime).toFixed(1);
+                    timeLabel.innerHTML = `<i class="fas fa-clock mr-1"></i> ${timeTaken}ms`;
+                    timeLabel.className = 'text-xs px-2.5 py-1 rounded-md font-medium bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center';
+                    
+                    renderMultipleResults(outputLog, resultContainer);
+                    refreshSidebar();
+                    if(currentTab === 'ui') renderUITables();
+
+                } catch (error) {
+                    const endTime = performance.now();
+                    timeLabel.innerHTML = `<i class="fas fa-exclamation-triangle mr-1"></i> Error`;
+                    timeLabel.className = 'text-xs px-2.5 py-1 rounded-md font-medium bg-red-50 text-red-600 border border-red-100 flex items-center';
+
                     resultContainer.innerHTML = `
-                        <div class="absolute inset-0 flex flex-col items-center justify-center bg-white">
-                            <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mb-4">
-                                <i class="fas fa-check text-2xl text-emerald-500"></i>
+                        <div class="p-6 h-full bg-red-50/30">
+                            <div class="bg-white border-l-4 border-red-500 rounded-r-lg shadow-sm p-4 text-slate-700">
+                                <div class="flex items-center text-red-600 font-bold mb-2 text-sm">
+                                    <i class="fas fa-times-circle mr-2 text-lg"></i> Error Eksekusi SQL
+                                </div>
+                                <p class="font-mono text-xs bg-slate-50 p-3 rounded border border-slate-100 break-all">${error.message}</p>
                             </div>
-                            <h4 class="font-bold text-slate-800 text-lg">Berhasil Dieksekusi</h4>
-                            <p class="text-sm text-slate-500 mt-1">Tidak ada data yang dikembalikan (0 baris).</p>
                         </div>`;
-                    saveDatabase(); 
-                    refreshTableList();
-                } else {
-                    renderResultTable(results, resultContainer);
                 }
-            } catch (error) {
-                const endTime = performance.now();
-                timeLabel.innerHTML = `<i class="fas fa-exclamation-triangle mr-1"></i> Gagal (${(endTime - startTime).toFixed(1)}ms)`;
-                timeLabel.className = 'text-xs px-2.5 py-1 rounded-md font-medium bg-red-50 text-red-600 border border-red-100 flex items-center';
-
-                resultContainer.innerHTML = `
-                    <div class="p-6 h-full bg-red-50/30">
-                        <div class="bg-white border-l-4 border-red-500 rounded-r-lg shadow-sm p-4 text-slate-700">
-                            <div class="flex items-center text-red-600 font-bold mb-2 text-sm">
-                                <i class="fas fa-times-circle mr-2 text-lg"></i> Error Eksekusi SQL
-                            </div>
-                            <p class="font-mono text-xs bg-slate-50 p-3 rounded border border-slate-100 break-all">${error.message}</p>
-                        </div>
-                    </div>`;
-            }
+            }, 50); // Timeout kecil untuk memberi waktu UI memunculkan loading icon
         }
 
-        // --- STREAMING_CHUNK:Merender Tabel Hasil Query SQL... ---
-        function renderResultTable(results, container) {
+        // --- STREAMING_CHUNK:Merender Tabel Hasil / Log Pesan... ---
+        function renderMultipleResults(logs, container) {
             container.innerHTML = '';
             container.classList.remove('flex', 'items-center', 'justify-center');
             
-            results.forEach((result, index) => {
+            if (logs.length === 0) {
+                container.innerHTML = `
+                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-white">
+                        <div class="w-16 h-16 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-terminal text-2xl text-slate-300"></i>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-1">Selesai dieksekusi tanpa pesan balasan.</p>
+                    </div>`;
+                return;
+            }
+
+            logs.forEach((log, index) => {
                 const wrapper = document.createElement('div');
-                wrapper.className = 'mb-8 last:mb-0';
+                wrapper.className = 'mb-6 last:mb-0';
                 
-                if (results.length > 1) {
+                if (logs.length > 1) {
                     const title = document.createElement('h4');
-                    title.className = 'px-6 py-3 font-semibold text-slate-800 bg-slate-50 border-b border-slate-200 text-sm flex items-center gap-2';
-                    title.innerHTML = `<span class="bg-brand-100 text-brand-700 px-1.5 py-0.5 rounded text-xs">#${index + 1}</span> Hasil Statement`;
+                    title.className = 'px-6 py-2.5 font-semibold text-slate-700 bg-slate-50 border-b border-slate-200 text-xs flex items-center gap-2';
+                    title.innerHTML = `<span class="bg-brand-100 text-brand-700 px-1.5 py-0.5 rounded text-[10px]">CMD ${index + 1}</span>`;
                     wrapper.appendChild(title);
                 }
 
-                const tableContainer = document.createElement('div');
-                tableContainer.className = 'overflow-x-auto';
-                
-                const table = document.createElement('table');
-                table.className = 'min-w-full divide-y divide-slate-200';
-                
-                // Header
-                const thead = document.createElement('thead');
-                thead.className = 'bg-slate-50';
-                const trHead = document.createElement('tr');
-                result.columns.forEach((col, idx) => {
-                    const th = document.createElement('th');
-                    th.className = 'px-6 py-3.5 text-left text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap';
-                    if(idx !== result.columns.length - 1) th.classList.add('border-r', 'border-slate-200/60');
-                    th.textContent = col;
-                    trHead.appendChild(th);
-                });
-                thead.appendChild(trHead);
-                table.appendChild(thead);
-
-                // Body
-                const tbody = document.createElement('tbody');
-                tbody.className = 'bg-white divide-y divide-slate-100';
-                result.values.forEach((row, rowIndex) => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-brand-50/50 transition-colors';
-                    row.forEach((val, idx) => {
-                        const td = document.createElement('td');
-                        td.className = 'px-6 py-3 text-sm whitespace-nowrap';
-                        if(idx !== row.length - 1) td.classList.add('border-r', 'border-slate-100');
-                        
-                        if (val === null) {
-                            td.innerHTML = '<span class="text-slate-300 italic text-xs font-mono">NULL</span>';
-                        } else if (typeof val === 'number') {
-                            td.className += ' text-brand-700 font-mono text-right';
-                            td.textContent = val;
-                        } else {
-                            td.className += ' text-slate-700';
-                            td.textContent = val;
-                        }
-                        tr.appendChild(td);
+                if (log.type === 'msg') {
+                    const msgDiv = document.createElement('div');
+                    let icon = 'fa-check text-emerald-500';
+                    let bg = 'bg-white';
+                    if(log.status === 'info') { icon = 'fa-info-circle text-blue-500'; bg = 'bg-blue-50/30'; }
+                    
+                    msgDiv.className = `p-4 text-sm font-mono text-slate-600 border border-slate-200 shadow-sm ${bg} flex items-center gap-3`;
+                    msgDiv.innerHTML = `<i class="fas ${icon}"></i> <span>${log.text}</span>`;
+                    wrapper.appendChild(msgDiv);
+                } 
+                else if (log.type === 'table') {
+                    const tableContainer = document.createElement('div');
+                    tableContainer.className = 'overflow-x-auto border border-slate-200 shadow-sm bg-white';
+                    
+                    const table = document.createElement('table');
+                    table.className = 'min-w-full divide-y divide-slate-200';
+                    
+                    // Header
+                    const thead = document.createElement('thead');
+                    thead.className = 'bg-slate-50';
+                    const trHead = document.createElement('tr');
+                    log.columns.forEach((col, idx) => {
+                        const th = document.createElement('th');
+                        th.className = 'px-6 py-3.5 text-left text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap';
+                        if(idx !== log.columns.length - 1) th.classList.add('border-r', 'border-slate-200/60');
+                        th.textContent = col;
+                        trHead.appendChild(th);
                     });
-                    tbody.appendChild(tr);
-                });
-                table.appendChild(tbody);
-                tableContainer.appendChild(table);
+                    thead.appendChild(trHead);
+                    table.appendChild(thead);
+
+                    // Body
+                    const tbody = document.createElement('tbody');
+                    tbody.className = 'bg-white divide-y divide-slate-100';
+                    log.values.forEach((row) => {
+                        const tr = document.createElement('tr');
+                        tr.className = 'hover:bg-brand-50/50 transition-colors';
+                        row.forEach((val, idx) => {
+                            const td = document.createElement('td');
+                            td.className = 'px-6 py-3 text-sm whitespace-nowrap';
+                            if(idx !== row.length - 1) td.classList.add('border-r', 'border-slate-100');
+                            
+                            if (val === null) {
+                                td.innerHTML = '<span class="text-slate-300 italic text-xs font-mono">NULL</span>';
+                            } else if (typeof val === 'number') {
+                                td.className += ' text-brand-700 font-mono text-right';
+                                td.textContent = val;
+                            } else {
+                                td.className += ' text-slate-700';
+                                td.textContent = val;
+                            }
+                            tr.appendChild(td);
+                        });
+                        tbody.appendChild(tr);
+                    });
+                    table.appendChild(tbody);
+                    tableContainer.appendChild(table);
+                    
+                    const info = document.createElement('div');
+                    info.className = 'px-6 py-2.5 bg-slate-50/80 border-t border-slate-200 text-xs font-medium text-slate-500 text-right';
+                    info.innerHTML = `Total: <span class="text-slate-800">${log.values.length}</span> baris`;
+                    tableContainer.appendChild(info);
+                    
+                    wrapper.appendChild(tableContainer);
+                }
                 
-                // Info footer
-                const info = document.createElement('div');
-                info.className = 'px-6 py-2.5 bg-slate-50/80 border-t border-slate-200 text-xs font-medium text-slate-500 text-right';
-                info.innerHTML = `Total: <span class="text-slate-800">${result.values.length}</span> baris`;
-                
-                wrapper.appendChild(tableContainer);
-                wrapper.appendChild(info);
                 container.appendChild(wrapper);
             });
         }
 
-        // --- STREAMING_CHUNK:Logika Sidebar (Daftar Tabel) ---
+        // --- STREAMING_CHUNK:Logika Sidebar (Daftar Tabel & Selector DB) ---
         function getTables() {
-            if (!db) return [];
+            if (!db || !activeDbName) return [];
             try {
                 const res = db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;");
                 if (res.length > 0) return res[0].values.map(row => row[0]);
@@ -985,15 +1101,34 @@
             } catch (e) { return []; }
         }
 
-        function refreshTableList() {
+        function refreshSidebar() {
+            // 1. Update DB Selector
+            const select = document.getElementById('db-selector');
+            select.innerHTML = '<option value="">-- Pilih Database --</option>';
+            databases.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d; opt.textContent = d;
+                if (d === activeDbName) opt.selected = true;
+                select.appendChild(opt);
+            });
+
+            // 2. Update Table List
             const container = document.getElementById('sidebar-tables');
+            if (!activeDbName) {
+                container.innerHTML = `
+                    <div class="mt-4 p-4 text-center border border-slate-200 rounded-xl bg-slate-50/50">
+                        <i class="fas fa-hand-pointer text-slate-300 text-xl mb-2"></i>
+                        <p class="text-xs font-medium text-slate-500">Pilih database terlebih dahulu</p>
+                    </div>`;
+                return;
+            }
+
             const tables = getTables();
-            
             if (tables.length === 0) {
                 container.innerHTML = `
                     <div class="mt-4 p-4 text-center border-2 border-dashed border-slate-200 rounded-xl bg-slate-50">
-                        <i class="fas fa-database text-slate-300 text-2xl mb-2"></i>
-                        <p class="text-xs font-medium text-slate-500">Belum ada tabel</p>
+                        <i class="fas fa-table text-slate-300 text-xl mb-2"></i>
+                        <p class="text-[11px] font-medium text-slate-500 leading-tight">Database '${activeDbName}' kosong.<br>Buat tabel pertama Anda.</p>
                     </div>`;
                 return;
             }
@@ -1012,7 +1147,7 @@
                 btn.onclick = () => {
                     if (currentTab === 'sql') {
                         const editor = document.getElementById('sql-editor');
-                        editor.value = `SELECT * FROM ${tableName} LIMIT 100;`;
+                        editor.value = `SELECT * FROM ${tableName};`;
                         executeSQL();
                     } else {
                         viewTableData(tableName);
@@ -1025,12 +1160,12 @@
                 dropBtn.title = "Hapus Tabel (Drop)";
                 dropBtn.onclick = (e) => {
                     e.stopPropagation();
-                    if(confirm(`Yakin ingin MENGHAPUS tabel '${tableName}' secara permanen? Data tidak bisa dikembalikan.`)) {
+                    if(confirm(`Yakin ingin MENGHAPUS tabel '${tableName}' secara permanen?`)) {
                         try {
                             db.run(`DROP TABLE ${tableName}`);
-                            saveDatabase();
+                            saveCurrentDatabase();
                             showToast(`Tabel ${tableName} berhasil dihapus`, "success");
-                            refreshTableList();
+                            refreshSidebar();
                             if(currentTab === 'ui') renderUITables();
                             if(currentViewTableUI === tableName) closeDataView();
                         } catch(err) {
@@ -1049,19 +1184,47 @@
         // --- STREAMING_CHUNK:Antarmuka Visual UI (Merender Kartu Tabel)... ---
         function renderUITables() {
             const container = document.getElementById('ui-tables-container');
-            const tables = getTables();
+            const labelDB = document.getElementById('ui-active-db-label');
+            const btnCreate = document.getElementById('btn-ui-create-table');
+            
             container.innerHTML = '';
+
+            if (!activeDbName) {
+                labelDB.textContent = "???";
+                btnCreate.classList.add('opacity-50', 'cursor-not-allowed');
+                btnCreate.onclick = () => showToast("Pilih atau buat database terlebih dahulu!", "error");
+                
+                container.innerHTML = `
+                    <div class="col-span-full flex flex-col items-center justify-center p-12 border border-slate-300 rounded-2xl bg-white shadow-sm text-center">
+                        <div class="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mb-4 border border-amber-100">
+                            <i class="fas fa-database text-4xl text-amber-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-700">Belum Ada Database Aktif</h3>
+                        <p class="text-slate-500 mt-2 mb-6 max-w-md text-sm">Masuk ke tab <strong>SQL Editor</strong> dan ketik perintah <code>CREATE DATABASE nama;</code> dan <code>USE nama;</code> terlebih dahulu, atau pilih dari sidebar.</p>
+                        <button onclick="switchTab('sql')" class="btn-transition px-6 py-3 bg-brand-600 text-white rounded-lg shadow-md shadow-brand-500/30 hover:bg-brand-700 font-medium flex gap-2 items-center">
+                            <i class="fas fa-terminal"></i> Buka SQL Editor
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            labelDB.textContent = activeDbName;
+            btnCreate.classList.remove('opacity-50', 'cursor-not-allowed');
+            btnCreate.onclick = showCreateModal;
+
+            const tables = getTables();
 
             if (tables.length === 0) {
                 container.innerHTML = `
                     <div class="col-span-full flex flex-col items-center justify-center p-12 border-2 border-dashed border-slate-300 rounded-2xl bg-white text-center">
-                        <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4">
-                            <i class="fas fa-database text-4xl text-slate-300"></i>
+                        <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-table text-3xl text-slate-300"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-700">Database Kosong</h3>
-                        <p class="text-slate-500 mt-2 mb-6 max-w-sm">Anda belum memiliki tabel di database ini. Buat tabel pertama Anda untuk mulai mengelola data.</p>
-                        <button onclick="showCreateModal()" class="btn-transition px-6 py-3 bg-brand-600 text-white rounded-lg shadow-md shadow-brand-500/30 hover:bg-brand-700 font-medium">
-                            Buat Tabel Sekarang
+                        <h3 class="text-lg font-bold text-slate-700">Tabel Kosong</h3>
+                        <p class="text-slate-500 mt-2 mb-6 max-w-sm text-sm">Database '${activeDbName}' belum memiliki tabel. Buat kerangka tabel pertama Anda.</p>
+                        <button onclick="showCreateModal()" class="btn-transition px-5 py-2.5 bg-brand-600 text-white rounded-lg shadow-md shadow-brand-500/30 hover:bg-brand-700 font-medium">
+                            Buat Tabel Baru
                         </button>
                     </div>
                 `;
@@ -1078,7 +1241,6 @@
                 const card = document.createElement('div');
                 card.className = 'ui-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative flex flex-col h-48 cursor-default group overflow-hidden';
                 
-                // Aksen garis biru di atas
                 const decor = document.createElement('div');
                 decor.className = 'absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-400 to-brand-600 opacity-80 group-hover:opacity-100 transition-opacity';
                 card.appendChild(decor);
@@ -1091,7 +1253,7 @@
                         <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-200 tracking-wide">${rowCount} BARIS</span>
                     </div>
                     <h3 class="font-bold text-lg text-slate-800 truncate mb-1" title="${tableName}">${tableName}</h3>
-                    <p class="text-xs text-slate-400 flex-1">Tabel SQLite siap digunakan.</p>
+                    <p class="text-xs text-slate-400 flex-1">Database: ${activeDbName}</p>
                     
                     <div class="mt-auto grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
                         <button onclick="viewTableData('${tableName}')" class="btn-transition py-2 px-3 bg-brand-50 text-brand-700 text-xs font-semibold rounded-lg hover:bg-brand-600 hover:text-white transition-colors flex items-center justify-center gap-1.5">
@@ -1219,7 +1381,7 @@
                 } catch (err) {
                     container.innerHTML = `<div class="p-6 text-center text-red-500 bg-red-50"><i class="fas fa-exclamation-triangle mb-2 text-2xl"></i><br>Error: ${err.message}</div>`;
                 }
-            }, 50); // slight delay for loading visual
+            }, 50); 
         }
 
         function closeDataView() {
@@ -1237,7 +1399,7 @@
             if (confirm(`Yakin ingin menghapus baris data ini?`)) {
                 try {
                     db.run(`DELETE FROM ${tableName} WHERE ${pkCol} = ${pkValue}`);
-                    saveDatabase();
+                    saveCurrentDatabase();
                     showToast("Baris berhasil dihapus", "success");
                     viewTableData(tableName); 
                 } catch(e) {
@@ -1245,7 +1407,6 @@
                 }
             }
         }
-
 
         // --- STREAMING_CHUNK:Logika Modal (Animasi, Create Table, Insert)... ---
         function openModalAnim(overlayId, modalId) {
@@ -1256,7 +1417,6 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             
-            // Trigger reflow
             void overlay.offsetWidth; 
             
             overlay.classList.remove('opacity-0');
@@ -1280,6 +1440,10 @@
         }
 
         function showCreateModal() {
+            if (!activeDbName) {
+                showToast("Silakan buat/pilih database terlebih dahulu", "error");
+                return;
+            }
             document.getElementById('new-table-name').value = '';
             document.getElementById('columns-container').innerHTML = '';
             addColumnRow(true, 'id'); 
@@ -1333,6 +1497,7 @@
         }
 
         function executeCreateTable() {
+            if (!activeDbName) return;
             const tableName = document.getElementById('new-table-name').value.trim();
             if (!tableName) { showToast("Nama tabel harus diisi", "error"); return; }
             if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(tableName)) { showToast("Gunakan huruf/angka/underscore tanpa spasi", "error"); return; }
@@ -1360,10 +1525,10 @@
 
             try {
                 db.run(`CREATE TABLE ${tableName} (\n  ${colDefs.join(',\n  ')}\n);`);
-                saveDatabase();
+                saveCurrentDatabase();
                 showToast(`Tabel ${tableName} berhasil dibuat!`, "success");
                 closeModals();
-                refreshTableList();
+                refreshSidebar();
                 if(currentTab === 'ui') renderUITables();
             } catch (err) {
                 showToast("Gagal: " + err.message, "error");
@@ -1441,7 +1606,7 @@
 
             try {
                 db.run(`INSERT INTO ${currentViewTableUI} (${cols.join(', ')}) VALUES (${vals.join(', ')})`, params);
-                saveDatabase();
+                saveCurrentDatabase();
                 showToast("Data berhasil disimpan", "success");
                 closeModals();
                 viewTableData(currentViewTableUI); 
@@ -1467,7 +1632,6 @@
             
             container.appendChild(toast);
             
-            // Animasi Reflow
             void toast.offsetWidth;
             toast.classList.add('show');
 
