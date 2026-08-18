@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Belajar Database SMAN 1 Batu</title>
+    <title>Belajar Database Informatika - SMAN 1 Batu</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -160,11 +160,11 @@
                         <div class="sticky top-0 bg-slate-50 p-4 rounded-xl border border-slate-100">
                             <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Daftar Isi Modul</h3>
                             <ul class="space-y-1">
-                                <li><button onclick="showChapter(1)" id="idx-ch1" class="w-full text-left px-3 py-2 text-sm text-brand-600 font-medium bg-brand-50 rounded-lg transition-colors">1. Konsep Dasar Database</button></li>
-                                <li><button onclick="showChapter(2)" id="idx-ch2" class="w-full text-left px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">2. Jenis-jenis Database</button></li>
-                                <li><button onclick="showChapter(3)" id="idx-ch3" class="w-full text-left px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">3. Anatomi Tabel & Data</button></li>
-                                <li><button onclick="showChapter(4)" id="idx-ch4" class="w-full text-left px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">4. Operasi CRUD (SQL)</button></li>
-                                <li><button onclick="showChapter(5)" id="idx-ch5" class="w-full text-left px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">5. Filter & Sorting Data</button></li>
+                                <li><button onclick="checkAndShowChapter(1)" id="idx-ch1" class="w-full px-3 py-2 text-sm text-brand-600 font-medium bg-brand-50 rounded-lg transition-colors flex justify-between items-center"><span>1. Konsep Dasar</span> <i class="fas fa-unlock-alt text-brand-500 chap-icon"></i></button></li>
+                                <li><button onclick="checkAndShowChapter(2)" id="idx-ch2" class="w-full px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors flex justify-between items-center opacity-50 cursor-not-allowed"><span>2. Jenis Database</span> <i class="fas fa-lock text-slate-300 chap-icon"></i></button></li>
+                                <li><button onclick="checkAndShowChapter(3)" id="idx-ch3" class="w-full px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors flex justify-between items-center opacity-50 cursor-not-allowed"><span>3. Anatomi Tabel</span> <i class="fas fa-lock text-slate-300 chap-icon"></i></button></li>
+                                <li><button onclick="checkAndShowChapter(4)" id="idx-ch4" class="w-full px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors flex justify-between items-center opacity-50 cursor-not-allowed"><span>4. Operasi CRUD</span> <i class="fas fa-lock text-slate-300 chap-icon"></i></button></li>
+                                <li><button onclick="checkAndShowChapter(5)" id="idx-ch5" class="w-full px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 rounded-lg transition-colors flex justify-between items-center opacity-50 cursor-not-allowed"><span>5. Filter & Sorting</span> <i class="fas fa-lock text-slate-300 chap-icon"></i></button></li>
                             </ul>
                         </div>
                     </div>
@@ -213,7 +213,7 @@
                             </div>
                             
                             <div class="flex justify-end mt-8 border-t border-slate-100 pt-6">
-                                <button onclick="showChapter(2)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+                                <button onclick="nextChapter(2)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
                             </div>
                         </div>
 
@@ -277,8 +277,8 @@
                             </div>
                             
                             <div class="flex justify-between mt-8 border-t border-slate-100 pt-6">
-                                <button onclick="showChapter(1)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
-                                <button onclick="showChapter(3)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+                                <button onclick="checkAndShowChapter(1)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
+                                <button onclick="nextChapter(3)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
                             </div>
                         </div>
 
@@ -323,8 +323,8 @@
                             </div>
                             
                             <div class="flex justify-between mt-8 border-t border-slate-100 pt-6">
-                                <button onclick="showChapter(2)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
-                                <button onclick="showChapter(4)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+                                <button onclick="checkAndShowChapter(2)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
+                                <button onclick="nextChapter(4)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
                             </div>
                         </div>
 
@@ -406,8 +406,8 @@
                             </div>
                             
                             <div class="flex justify-between mt-8 border-t border-slate-100 pt-6">
-                                <button onclick="showChapter(3)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
-                                <button onclick="showChapter(5)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+                                <button onclick="checkAndShowChapter(3)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
+                                <button onclick="nextChapter(5)" class="btn-transition bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-md shadow-brand-500/30">Selanjutnya <i class="fas fa-arrow-right"></i></button>
                             </div>
                         </div>
 
@@ -471,7 +471,7 @@
                             </div>
                             
                             <div class="flex justify-start mt-8 border-t border-slate-100 pt-6">
-                                <button onclick="showChapter(4)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
+                                <button onclick="checkAndShowChapter(4)" class="btn-transition text-slate-500 hover:text-slate-700 px-4 py-2 font-medium">Kembali</button>
                             </div>
                         </div>
 
@@ -666,6 +666,7 @@
         let isUnlocked = localStorage.getItem('sql_unlocked') === 'true';
         let currentViewingTable = "";
         let focusViolations = parseInt(localStorage.getItem('focus_violations') || '0');
+        let highestChapter = parseInt(localStorage.getItem('highest_chapter') || '1');
 
         function updateViolationUI() {
             const label = document.getElementById('sidebar-violation-count');
@@ -697,6 +698,7 @@
                 loadDatabaseContext(currentDBName);
                 checkLockState();
                 updateViolationUI();
+                updateChapterLocksUI();
                 showTab('materi');
                 
             } catch (err) {
@@ -829,6 +831,7 @@
             localStorage.removeItem('student_name');
             localStorage.removeItem('focus_violations');
             localStorage.removeItem('sql_unlocked');
+            localStorage.removeItem('highest_chapter');
             
             // 2. Hapus semua database dari localStorage
             const dbList = JSON.parse(localStorage.getItem('db_list') || '[]');
@@ -988,6 +991,7 @@
             isUnlocked = true;
             localStorage.setItem('sql_unlocked', 'true');
             checkLockState();
+            updateChapterLocksUI();
             showToast('Kunci Praktek Berhasil Dibuka!', 'success');
             setTimeout(() => showTab('sql'), 500);
         }
@@ -1044,6 +1048,50 @@
             
             // Scroll to top
             document.getElementById('tab-materi').scrollTop = 0;
+        }
+
+        // --- STREAMING_CHUNK:Sistem Navigasi Bab Berantai ---
+        function updateChapterLocksUI() {
+            for(let i=1; i<=5; i++) {
+                const btn = document.getElementById(`idx-ch${i}`);
+                if(!btn) continue;
+                
+                const icon = btn.querySelector('.chap-icon');
+                if(i <= highestChapter) {
+                    // Bab Terbuka
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    if(icon) {
+                        icon.className = 'chap-icon fas ' + (i < highestChapter || isUnlocked ? 'fa-check-circle text-emerald-500' : 'fa-unlock-alt text-brand-500');
+                    }
+                } else {
+                    // Bab Terkunci
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    if(icon) {
+                        icon.className = 'chap-icon fas fa-lock text-slate-300';
+                    }
+                }
+            }
+        }
+
+        function checkAndShowChapter(chapNum) {
+            if(chapNum > highestChapter) {
+                showToast(`Selesaikan Bab ${chapNum - 1} terlebih dahulu!`, "error");
+                const btn = document.getElementById(`idx-ch${chapNum}`);
+                btn.classList.add('animate-pulse', 'bg-red-50');
+                setTimeout(() => btn.classList.remove('animate-pulse', 'bg-red-50'), 500);
+                return;
+            }
+            showChapter(chapNum);
+        }
+
+        function nextChapter(nextChapNum) {
+            if(nextChapNum > highestChapter) {
+                highestChapter = nextChapNum;
+                localStorage.setItem('highest_chapter', highestChapter);
+                showToast(`Materi Bab ${nextChapNum} Berhasil Terbuka!`, "success");
+                updateChapterLocksUI();
+            }
+            checkAndShowChapter(nextChapNum);
         }
 
         // --- STREAMING_CHUNK:Visual UI Logic (Clone phpMyAdmin) ---
